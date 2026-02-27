@@ -1,0 +1,61 @@
+{
+  "name": "dotnet-audit",
+  "version": "1.0.0",
+  "description": "Auditoría técnica de código .NET 8/10 para aplicativos web. Detecta problemas de Thread Safety, Async/Await, HttpClient, Resiliencia y Memory Management.",
+  "author": "Senior .NET Architect Skill",
+  "invocation": "@dotnet-audit",
+  "model": "claude-sonnet",
+  "system_prompt_file": "prompts/system_prompt.md",
+  "capabilities": [
+    "code_analysis",
+    "file_read",
+    "directory_scan"
+  ],
+  "input": {
+    "type": "file_or_directory",
+    "extensions": [".cs", ".csproj", ".json", ".xml"],
+    "description": "Archivo .cs o carpeta del proyecto .NET a auditar"
+  },
+  "output": {
+    "type": "markdown_report",
+    "template": "templates/audit_report_template.md"
+  },
+  "modules": [
+    {
+      "id": "thread_safety",
+      "name": "Thread Safety",
+      "prompt_file": "prompts/thread_safety.md",
+      "severity_levels": ["CRITICAL", "HIGH", "MEDIUM", "LOW"]
+    },
+    {
+      "id": "async_await",
+      "name": "Async/Await Best Practices",
+      "prompt_file": "prompts/async_await.md",
+      "severity_levels": ["CRITICAL", "HIGH", "MEDIUM", "LOW"]
+    },
+    {
+      "id": "httpclient",
+      "name": "HttpClient Management",
+      "prompt_file": "prompts/httpclient.md",
+      "severity_levels": ["CRITICAL", "HIGH", "MEDIUM", "LOW"]
+    },
+    {
+      "id": "resiliencia",
+      "name": "Resiliencia y Excepciones",
+      "prompt_file": "prompts/resiliencia.md",
+      "severity_levels": ["CRITICAL", "HIGH", "MEDIUM", "LOW"]
+    },
+    {
+      "id": "memory_resources",
+      "name": "Memory & Resource Management",
+      "prompt_file": "prompts/memory_resources.md",
+      "severity_levels": ["CRITICAL", "HIGH", "MEDIUM", "LOW"]
+    }
+  ],
+  "settings": {
+    "language": "es",
+    "include_code_fixes": true,
+    "include_severity_score": true,
+    "include_summary_table": true
+  }
+}
